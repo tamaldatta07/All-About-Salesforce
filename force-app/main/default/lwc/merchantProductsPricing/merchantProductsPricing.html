@@ -1,0 +1,290 @@
+<template>
+    <div class="main-container">
+
+        <!-- Header -->
+        <h1 class="page-title">Merchant Application Form</h1>
+
+        <!-- Progress Stepper -->
+        <div class="stepper">
+            <div class="step completed">
+                <span>✓</span>
+            </div>
+            <div class="step completed">
+                <span>✓</span>
+            </div>
+            <div class="step active">
+                Products &amp; Pricing
+            </div>
+            <div class="step upcoming">
+                Banking Details
+            </div>
+            <div class="step upcoming">
+                Upload Documents
+            </div>
+        </div>
+
+        <div class="review-link">
+            <a href="javascript:void(0)">Review your setup</a>
+        </div>
+
+        <div class="content-container">
+
+            <!-- IN PERSON PAYMENTS -->
+            <section class="payment-section">
+
+                <h2 class="section-title">In Person Payments</h2>
+
+                <div class={terminalCardClass}>
+
+                    <div class="payment-icon">
+                        <span>▦</span>
+                    </div>
+
+                    <div class="payment-info">
+                        <h3>Terminals</h3>
+                        <p>
+                            Countertop, portable and PIN pad terminals
+                            to take card payments in store.
+                        </p>
+                        <a href="javascript:void(0)">Learn more</a>
+                    </div>
+
+                    <div class="toggle-container">
+                        <button class={terminalToggleClass} onclick={toggleTerminals} aria-label="Toggle terminals">
+                            <span class="toggle-circle"></span>
+                        </button>
+                        <span class="toggle-label">
+                            {terminalStatus}
+                        </span>
+                    </div>
+
+                </div>
+
+                <!-- Terminal Products -->
+                <template lwc:if={terminalsEnabled}>
+                    <div class="products-list">
+
+                        <template for:each={terminalProducts} for:item="product">
+
+                            <div class="product-card" key={product.id}>
+
+                                <div class="product-icon">
+                                    <span>{product.icon}</span>
+                                </div>
+
+                                <div class="product-info">
+                                    <h3>{product.name}</h3>
+                                    <p>{product.description}</p>
+                                    <a href="javascript:void(0)">
+                                        Learn more
+                                    </a>
+                                </div>
+
+                                <div class="quantity-control">
+
+                                    <button class="quantity-button" data-product-id={product.id} data-action="decrease"
+                                        onclick={handleQuantityChange} disabled={product.disableDecrease}>
+                                        −
+                                    </button>
+
+                                    <span class="quantity">
+                                        {product.quantity}
+                                    </span>
+
+                                    <button class="quantity-button" data-product-id={product.id} data-action="increase"
+                                        onclick={handleQuantityChange}>
+                                        +
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </template>
+
+                    </div>
+                </template>
+
+            </section>
+
+            <!-- ONLINE PAYMENTS -->
+            <section class="payment-section online-section">
+
+                <h2 class="section-title">Online Payments</h2>
+
+                <div class={gatewayCardClass}>
+
+                    <div class="payment-icon">
+                        <span>▤</span>
+                    </div>
+
+                    <div class="payment-info">
+                        <h3>Gateway</h3>
+                        <p>
+                            Accept card payments on your website or over
+                            the phone through the Global Payments gateway
+                            (Ecommerce / MOTO).
+                        </p>
+                        <a href="javascript:void(0)">Learn more</a>
+                    </div>
+
+                    <div class="toggle-container">
+                        <button class={gatewayToggleClass} onclick={toggleGateway} aria-label="Toggle gateway">
+                            <span class="toggle-circle"></span>
+                        </button>
+                        <span class="toggle-label">
+                            {gatewayStatus}
+                        </span>
+                    </div>
+
+                </div>
+
+                <!-- Ecommerce Question -->
+                <template lwc:if={gatewayEnabled}>
+                    <div class="ecommerce-option">
+
+                        <span>
+                            Do you need this for an Ecommerce website?
+                        </span>
+
+                        <div class="option-buttons">
+
+                            <button class={yesButtonClass} onclick={selectEcommerceYes}>
+                                Yes
+                            </button>
+
+                            <button class={noButtonClass} onclick={selectEcommerceNo}>
+                                No
+                            </button>
+
+                        </div>
+
+                    </div>
+                </template>
+
+            </section>
+
+            <!-- PRICING -->
+            <section class="pricing-section">
+
+                <h2 class="section-title">Pricing</h2>
+
+                <template lwc:if={showPricing}>
+
+                    <!-- Processing Rates -->
+                    <div class="pricing-table">
+
+                        <div class="table-header">
+                            <span>PAYMENT PROCESSING</span>
+                            <span>ONLINE</span>
+                        </div>
+
+                        <div class="pricing-row">
+                            <span>Visa — Base Rate</span>
+                            <span>2.20%</span>
+                        </div>
+
+                        <div class="pricing-row">
+                            <span>Mastercard — Base Rate</span>
+                            <span>2.20%</span>
+                        </div>
+
+                        <div class="pricing-row">
+                            <span>American Express — Base Rate</span>
+                            <span>2.90%</span>
+                        </div>
+
+                        <div class="pricing-row">
+                            <span>Interac Debit — Per Transaction</span>
+                            <span>—</span>
+                        </div>
+
+                        <div class="pricing-row">
+                            <span>Credit Card — Per Transaction</span>
+                            <span>$0.10</span>
+                        </div>
+
+                    </div>
+
+                    <!-- Fees Accordion -->
+                    <div class="fees-heading" onclick={toggleFees}>
+                        <span>FEES</span>
+                        <span>
+                            {feesToggleLabel}
+                        </span>
+                    </div>
+
+                    <template lwc:if={showFees}>
+
+                        <div class="pricing-table fees-table">
+
+                            <div class="table-header">
+                                <span>ONLINE</span>
+                                <span>CAD</span>
+                            </div>
+
+                            <div class="pricing-row">
+                                <span>
+                                    One-Time Set-Up Fee (per MID)
+                                    <span class="info-symbol">△</span>
+                                </span>
+                                <span>$75.00</span>
+                            </div>
+
+                            <div class="pricing-row">
+                                <span>Monthly Fee (per MID)</span>
+                                <span>$15.00</span>
+                            </div>
+
+                            <div class="pricing-row">
+                                <span>Authorization Fee</span>
+                                <span>$0.115/transaction</span>
+                            </div>
+
+                        </div>
+
+                    </template>
+
+                    <!-- Fee Disclaimer -->
+                    <div class="disclaimer">
+                        <span>△</span>
+                        Charged once for each Merchant ID (MID) set up on
+                        the gateway. Processing fees are charged per
+                        successful transaction. Rates are subject to
+                        change with 30 days' notice.
+                    </div>
+
+                </template>
+
+                <template lwc:else>
+                    <div class="empty-pricing">
+                        Select an in person or online payment product
+                        above to see pricing.
+                    </div>
+                </template>
+
+            </section>
+
+        </div>
+
+        <!-- Footer Navigation -->
+        <footer class="footer">
+
+            <div class="footer-actions">
+                <button class="secondary-button" onclick={handleSave}>
+                    Save &amp; Exit
+                </button>
+
+                <button class="secondary-button" onclick={handlePrevious}>
+                    Previous
+                </button>
+
+                <button class="primary-button" onclick={handleContinue}>
+                    Continue
+                </button>
+            </div>
+
+        </footer>
+
+    </div>
+</template>
