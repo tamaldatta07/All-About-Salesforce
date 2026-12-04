@@ -13,7 +13,7 @@ export default class MerchantProductsPricing extends LightningElement {
       name: "A920MAX",
       description:
         "Smart Android terminal with built-in printer — take payments at the counter or on the go.",
-      icon: "▯",
+      isA920: true,
       quantity: 0
     },
     {
@@ -21,7 +21,7 @@ export default class MerchantProductsPricing extends LightningElement {
       name: "PAX A35",
       description:
         "Compact smart PIN pad that pairs with your POS for fast, secure checkout.",
-      icon: "▦",
+      isPAX: true,
       quantity: 0
     },
     {
@@ -29,14 +29,14 @@ export default class MerchantProductsPricing extends LightningElement {
       name: "P630 PIN Pad",
       description:
         "Customer-facing PIN pad for integrated, semi-integrated and ECR set-ups.",
-      icon: "▦",
+      isP630: true,
       quantity: 0
     },
     {
       id: "T650",
       name: "T650 Counter Top",
       description: "Reliable countertop terminal for fixed checkout lanes.",
-      icon: "▣",
+      isT650: true,
       quantity: 0
     },
     {
@@ -44,7 +44,7 @@ export default class MerchantProductsPricing extends LightningElement {
       name: "T650 Portable + Charging Base",
       description:
         "Wireless portable terminal with charging base — bring payment to the customer.",
-      icon: "▯",
+      isPortable: true,
       quantity: 0
     }
   ];
