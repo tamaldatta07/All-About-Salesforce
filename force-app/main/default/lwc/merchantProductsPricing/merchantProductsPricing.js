@@ -19,8 +19,7 @@ export default class MerchantProductsPricing extends LightningElement {
     {
       id: "PAXA35",
       name: "PAX A35",
-      description:
-        "Compact smart PIN pad that pairs with your POS for fast, secure checkout.",
+      description: "Compact smart PIN pad that pairs with your POS for fast, .",
       isPAX: true,
       quantity: 0
     },
